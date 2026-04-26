@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>About | Employee Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        dark: '#0f172a',
+                        card: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .feature-icon {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Navigation (Same as index.html) -->
+    <nav class="bg-card/80 backdrop-blur-md border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                        <i class="fas fa-users text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        EmpManage
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="nav-link font-medium">Home</a>
+                    <a href="about.html" class="nav-link active font-medium">About</a>
+                    <a href="employees.html" class="nav-link font-medium">Employees</a>
+                </div>
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden bg-card/95 border-t border-white/10">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-white/10">Home</a>
+                <a href="about.html" class="block py-2 px-3 rounded-lg hover:bg-white/10 active:bg-primary/20">About</a>
+                <a href="employees.html" class="block py-2 px-3 rounded-lg hover:bg-white/10">Employees</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4">About This Project</h1>
+            <p class="text-gray-300 text-lg">Built with modern web technologies for seamless employee management</p>
+        </div>
+
+        <div class="space-y-8">
+            <!-- Overview Card -->
+            <div class="bg-card rounded-2xl p-6 border border-white/10">
+                <h2 class="text-2xl font-semibold mb-4 flex items-center gap-3">
+                    <i class="fas fa-info-circle feature-icon text-2xl"></i>
+                    Overview
+                </h2>
+                <p class="text-gray-300 leading-relaxed">
+                    Employee Management System is a lightweight, browser-based application designed to help small teams 
+                    manage employee records efficiently. Built with vanilla JavaScript and Tailwind CSS, it requires 
+                    no backend server – all data is securely stored in your browser's localStorage.
+                </p>
+            </div>
+
+            <!-- Features -->
+            <div class="bg-card rounded-2xl p-6 border border-white/10">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <i class="fas fa-star feature-icon text-2xl"></i>
+                    Key Features
+                </h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-primary mt-1"></i>
+                        <span class="text-gray-300">Add, edit, and delete employee records</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-primary mt-1"></i>
+                        <span class="text-gray-300">Unique ID generation for each employee</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-primary mt-1"></i>
+                        <span class="text-gray-300">Phone number validation (10-14 digits)</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-primary mt-1"></i>
+                        <span class="text-gray-300">Duplicate phone number prevention</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-primary mt-1"></i>
+                        <span class="text-gray-300">Responsive design for all devices</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-primary mt-1"></i>
+                        <span class="text-gray-300">Confirmation dialogs for critical actions</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="bg-card rounded-2xl p-6 border border-white/10">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <i class="fas fa-code feature-icon text-2xl"></i>
+                    Technology Stack
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium">HTML5</span>
+                    <span class="px-4 py-2 bg-secondary/20 text-secondary rounded-full text-sm font-medium">Tailwind CSS</span>
+                    <span class="px-4 py-2 bg-purple-500/20 text-purple-400 rounded-full text-sm font-medium">Vanilla JavaScript</span>
+                    <span class="px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-full text-sm font-medium">LocalStorage API</span>
+                    <span class="px-4 py-2 bg-pink-500/20 text-pink-400 rounded-full text-sm font-medium">Font Awesome</span>
+                </div>
+            </div>
+
+            <!-- Developer -->
+            <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-6 border border-primary/20">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-2xl font-bold">
+                        S
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold">Developed by Sumit</h3>
+                        <p class="text-gray-400">Full Stack Developer & UI Enthusiast</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-12">
+            <a href="employees.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg shadow-primary/25">
+                <i class="fas fa-arrow-right"></i>
+                Start Managing Employees
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-card/50 border-t border-white/10 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400">
+                Made with <i class="fas fa-heart text-red-500"></i> by 
+                <a href="#" class="text-primary hover:text-secondary transition-colors">Sumit</a>
+            </p>
+            <p class="text-gray-500 text-sm mt-2">© 2024 Employee Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
